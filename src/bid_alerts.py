@@ -34,7 +34,6 @@ import requests
 from .bid_coverage import (
     DEFAULT_REGISTRY,
     PROCUREMENT_TERMS,
-    RESEARCH_TERMS,
     build_broker_queries,
     is_research_procurement,
     load_brokers,
@@ -224,6 +223,7 @@ STRONG_TERMS = (
     "专家访谈咨询服务",
     "专家访谈服务",
     "专家访谈",
+    "专家纪要",
     "外部专家",
     "专家网络",
     "专家选型",
@@ -326,6 +326,7 @@ MIN_TARGET_TERMS = (
     "专家咨询",
     "专家网络",
     "专家访谈",
+    "专家纪要",
     "外部专家",
     "外部专家咨询服务",
     "咨询中介机构",
@@ -745,6 +746,12 @@ def fetch_with_curl(
 
 
 def parse_public_html_items(html_text: str, *, source_url: str) -> list[AlertItem]:
+    source = urlsplit(source_url)
+    if source.hostname == "www.tfzq.com" and source.path == "/qtxxgs.html":
+        return parse_tianfeng_list(html_text, source_url)
+    verified_items = parse_verified_notice_list(html_text, source_url)
+    if verified_items is not None:
+        return verified_items
     items = parse_structured_list_items(html_text, source_url=source_url)
     items.extend(parse_attachment_items(html_text, source_url=source_url))
     items.extend(parse_anchor_items(html_text, source_url=source_url))
@@ -755,6 +762,70 @@ def parse_public_html_items(html_text: str, *, source_url: str) -> list[AlertIte
 def _first_match(pattern: str, text: str, *, flags: int = re.IGNORECASE | re.DOTALL) -> str:
     match = re.search(pattern, text, flags=flags)
     return _strip_markup(match.group(1)) if match else ""
+
+
+# Only read dates from individual announcement rows on these verified templates.
+NOTICE_LIST_RULES = {
+    "cg.cdb.com.cn": ("/cmscaigou/index", r"/cmscaigou/[a-f0-9]{32}\.html"),
+    "xxzx.gyzq.com.cn": ("/main/enterGY/xxgk/cggs/", r"/(?:a/\d{8}/\d+\.shtml|site/trade/affiche/detail/[a-f0-9-]+)"),
+    "www.crsec.com.cn": ("/link/info11", r"/(?:content/details\d+_\d+\.html|files/file/[^?]+\.pdf)"),
+    "dfham.com": ("/dfhong/xinxi/", r"/upload/pdf/[^?]+\.pdf"),
+    "purms.ebscn.com": ("/", r"/web/gdweb/index/(?:procurement|business)Show\.do\?articleId=[a-f0-9]+"),
+    "cpms.swsc.com.cn": ("/cms/", r"/cms/cms[a-z]+/[a-f0-9]{32}\.html"),
+    "www.cctgsc.com.cn": ("/zbgs", r"/newsshow\?newid=\d+"),
+    "www.ztfsec.com": ("/counseling", r"/detail\?id=\d+"),
+}
+LIST_DATE_TEXT = re.compile(r"(20\d{2}[-/.]\d{1,2}[-/.]\d{1,2})(?:\s+\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?")
+LIST_DATE_ELEMENT = re.compile(r"<(?:span|div|td|time)\b[^>]*>\s*([^<>]+?)\s*</(?:span|div|td|time)>", re.I)
+
+
+def parse_verified_notice_list(html_text: str, source_url: str) -> list[AlertItem] | None:
+    source = urlsplit(source_url)
+    rule = NOTICE_LIST_RULES.get(source.hostname)
+    if rule is None or not (source.path or "/").startswith(rule[0]):
+        return None
+    _prefix, detail_pattern = rule
+    records = []
+    row_tag = "h3" if source.hostname == "www.ztfsec.com" else "li"
+    for match in re.finditer(rf"<{row_tag}\b[^>]*>(.*?)</{row_tag}>", html_text, re.I | re.S):
+        block = match.group(1)
+        dates = set()
+        for value in LIST_DATE_ELEMENT.findall(block):
+            date_match = LIST_DATE_TEXT.fullmatch(value.strip())
+            if date_match and (published := parse_notice_date(date_match.group(1))) is not None:
+                dates.add(published.isoformat())
+        published = next(iter(dates)) if len(dates) == 1 else ""
+        for href, title_attribute, anchor_text in page_links(block):
+            link = urljoin(source_url, href)
+            target = urlsplit(link)
+            if target.scheme not in {"https", "http"}:
+                continue
+            if target.hostname != source.hostname and target.hostname not in {"www.gyzq.com.cn", "www.ahtba.org.cn", "cms.crsec.com.cn"}:
+                continue
+            target_path = target.path + (f"?{target.query}" if target.query else "")
+            if not re.fullmatch(detail_pattern, target_path):
+                continue
+            title = title_attribute.strip() or re.sub(r"\s+", " ", anchor_text).strip()
+            if source.hostname == "cg.cdb.com.cn":
+                title = re.sub(r"\s+20\d{2}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}$", "", title)
+            if not title or (source.hostname == "www.cctgsc.com.cn" and not published):
+                continue
+            records.append(AlertItem(title, link, "", published, source.netloc.lower(), "source-page", source_url, notice_published=published))
+    return dedupe_items(records)
+
+
+def parse_tianfeng_list(html_text: str, source_url: str) -> list[AlertItem]:
+    records = []
+    for match in re.finditer(r"""<a\b[^>]*\bhref=["'](\d+\.html)["'][^>]*>(.*?)</a>""", html_text, re.I | re.S):
+        href, block = match.groups()
+        title = _first_match(r"<b\b[^>]*>(.*?)</b>", block)
+        day = _first_match(r"<i>(\d{2})</i>", block)
+        month = _first_match(r"<em>(20\d{2}-\d{2})</em>", block)
+        published = f"{month}-{day}"
+        if title and parse_notice_date(published) is not None:
+            link = urljoin(source_url, href)
+            records.append(AlertItem(title, link, "", published, "www.tfzq.com", "source-page", source_url, notice_published=published))
+    return dedupe_items(records)
 
 
 def _title_from_anchor(attrs: str, body: str) -> str:
@@ -960,6 +1031,46 @@ def parse_galaxy_records(page_text: str, source_url: str) -> tuple[list[AlertIte
     return records, next_page
 
 
+def parse_changjiang_records(page_text: str, source_url: str) -> tuple[list[AlertItem], str | None] | None:
+    parts = urlsplit(source_url)
+    query = dict(parse_qsl(parts.query))
+    if (parts.hostname, parts.path, query.get("funcNo"), query.get("catalogId")) != (
+        "www.95579.com", "/servlet/json", "501001", "75"
+    ):
+        return None
+    payload = json.loads(page_text)
+    if not isinstance(payload, dict) or str(payload.get("error_no")) != "0":
+        raise BidAlertFetchError("长江证券招标接口未返回有效列表")
+    results = payload.get("results")
+    if not isinstance(results, list) or len(results) != 1:
+        raise BidAlertFetchError("长江证券招标接口未返回有效列表")
+    page = results[0]
+    data = page.get("data") if isinstance(page, dict) else None
+    if not isinstance(data, list):
+        raise BidAlertFetchError("长江证券招标接口未提供公告数组")
+    records = []
+    for row in data:
+        if not isinstance(row, dict):
+            raise BidAlertFetchError("长江证券招标接口返回无效公告")
+        title = row.get("title")
+        href = row.get("link_url") if row.get("type") in {"1", "2"} else row.get("url")
+        if not isinstance(title, str) or not title.strip() or not isinstance(href, str) or not href.strip():
+            raise BidAlertFetchError("长江证券招标接口返回无效公告")
+        link = urljoin(source_url, href)
+        if urlsplit(link).scheme not in {"https", "http"}:
+            raise BidAlertFetchError("长江证券招标接口返回非网页链接")
+        # The public article template displays create_date; publish_date is the CMS push time.
+        published = str(row.get("create_date") or "").strip()
+        records.append(AlertItem(title, link, "", published, parts.netloc, "source-page", source_url, notice_published=published))
+    current_page = int(query.get("curtPageNo", "1"))
+    if int(str(page.get("currentPage", 0))) != current_page:
+        raise BidAlertFetchError("长江证券招标接口返回的页码与请求不一致")
+    if current_page < int(str(page.get("totalPages", 1))):
+        query["curtPageNo"] = str(current_page + 1)
+        return records, urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ""))
+    return records, None
+
+
 def parse_sdicc_table_items(html_text: str, *, source_url: str) -> list[AlertItem]:
     items: list[AlertItem] = []
     for row_match in re.finditer(r"<tr\b(?P<attrs>[^>]*)>(?P<body>.*?)</tr>", html_text, re.IGNORECASE | re.DOTALL):
@@ -1047,7 +1158,7 @@ def collect_source_page_items(
             _emit_progress(progress, f"读取源站公开页：{source_url}")
             try:
                 page_text = fetch_page(source_url, timeout_seconds=settings.request_timeout_seconds)
-                structured = parse_galaxy_records(page_text, source_url)
+                structured = parse_galaxy_records(page_text, source_url) or parse_changjiang_records(page_text, source_url)
                 parsed = structured[0] if structured is not None else parse_public_html_items(page_text, source_url=source_url)
             except (BidAlertFetchError, ValueError) as exc:
                 errors.append(BidAlertFetchError(str(exc)))
@@ -1055,10 +1166,22 @@ def collect_source_page_items(
                 if audit is not None:
                     audit["sources"].append({"url": source_url, "status": "error", "error": str(exc), "items": 0})
                 break
+            raw_count = len(parsed)
+            is_group_list = urlsplit(source_url).hostname == "cg.cdb.com.cn"
+            if is_group_list:
+                parsed = [item for item in parsed if "国开证券" in item.title]
             items.extend(parsed)
             if audit is not None:
                 notice_count = sum(has_target_terms(item) or any(term in item.title for term in PROCUREMENT_TERMS) for item in parsed)
-                audit["sources"].append({"url": source_url, "status": "ok" if notice_count or structured is not None else "empty_or_dynamic", "items": len(parsed), "notice_candidates": notice_count})
+                page_is_readable = notice_count or structured is not None or (is_group_list and raw_count)
+                audit["sources"].append({
+                    "url": source_url,
+                    "status": "ok" if page_is_readable else "empty_or_dynamic",
+                    "list_items": raw_count,
+                    "items": len(parsed),
+                    "notice_candidates": notice_count,
+                    "dated_items": sum(parse_notice_date(item.notice_published) is not None for item in parsed),
+                })
             source_url = structured[1] if structured is not None else next_list_page(page_text, source_url)
         if source_url and canonical_link(source_url) not in visited and audit is not None:
             audit["list_pages_deferred"].append(source_url)
@@ -1206,6 +1329,7 @@ def collect_alert_items(
         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
         "broker_count": len(brokers),
         "brokers_with_configured_sources": sum(bool(broker.procurement_urls) for broker in brokers),
+        "brokers_with_targeted_search": sum(bool(broker.procurement_search_hosts) for broker in brokers),
         "brokers": [], "queries": [], "sources": [], "details": [],
         "list_pages_deferred": [], "details_deferred": [],
         "structured_records_without_details": [],
@@ -1250,7 +1374,7 @@ def collect_alert_items(
         tagged.append(replace(item, matched_brokers=matched, review_required=item.review_required or review))
     for broker in brokers:
         broker_queries = [entry for entry in audit["queries"] if entry["label"] == f"券商覆盖:{broker.name}"]
-        audit["brokers"].append({"name": broker.name, "planned_queries": len(broker_queries), "successful_queries": sum(entry["status"] == "ok" for entry in broker_queries), "procurement_urls": list(broker.procurement_urls), "source_status": "configured" if broker.procurement_urls else "search_only_pending_source_verification"})
+        audit["brokers"].append({"name": broker.name, "planned_queries": len(broker_queries), "successful_queries": sum(entry["status"] == "ok" for entry in broker_queries), "procurement_urls": list(broker.procurement_urls), "procurement_search_hosts": list(broker.procurement_search_hosts), "source_status": "configured" if broker.procurement_urls else "targeted_search" if broker.procurement_search_hosts else "search_only_pending_source_verification"})
     audit["partial"] = any(entry["status"] != "ok" for entry in audit["queries"] + audit["sources"]) or any(entry["warnings"] for entry in audit["details"]) or bool(audit["details_deferred"] or audit["list_pages_deferred"] or audit.get("manual_review") or audit["structured_records_without_details"])
     audit["completed_at"] = datetime.now(timezone.utc).isoformat()
     audit["raw_items"] = len(tagged)
@@ -1275,7 +1399,6 @@ def enrich_notice_documents(
     pending: set[str] = set()
     attempts: dict[str, int] = {}
     manual_review: dict[str, dict] = {}
-    brokers = load_brokers(settings.broker_registry_file)
     if settings.audit_report_file is not None and settings.audit_report_file.exists():
         try:
             previous = json.loads(settings.audit_report_file.read_text(encoding="utf-8"))
@@ -1315,7 +1438,7 @@ def enrich_notice_documents(
         except (OSError, ValueError, RuntimeError, requests.RequestException) as exc:
             result, warnings = item, (f"正文读取失败：{type(exc).__name__}",)
         text = item_text(result)
-        if warnings and (is_research_procurement(text) or (matching_brokers(text, brokers) and any(term in text for term in PROCUREMENT_TERMS))):
+        if warnings and (has_target_terms(result) or is_research_procurement(text)):
             result = replace(result, review_required=True)
         return result, warnings
 
@@ -1424,7 +1547,10 @@ def filter_items_by_relevance(items: Iterable[AlertItem], *, min_score: int) -> 
     return [
         item
         for item in sort_items_by_relevance(items)
-        if not is_excluded_item(item) and (item.review_required or (has_target_terms(item) and relevance_score(item) >= min_score))
+        if not is_excluded_item(item) and (
+            (has_target_terms(item) and (item.review_required or relevance_score(item) >= min_score))
+            or (item.review_required and is_research_procurement(item_text(item)))
+        )
     ]
 
 
@@ -1689,7 +1815,7 @@ def render_email_body(
         dates = scan_report.get("date_filter")
         lines.extend([
             "## 覆盖与缺口",
-            f"- 名录逐家检索：{scan_report.get('broker_count', 0)} 家；配置官方采购入口：{scan_report.get('brokers_with_configured_sources', 0)} 家（配置不代表本轮抓取成功）",
+            f"- 名录逐家检索：{scan_report.get('broker_count', 0)} 条；直连配置：{scan_report.get('brokers_with_configured_sources', 0)} 条；指定网站检索：{scan_report.get('brokers_with_targeted_search', 0)} 条",
             f"- 搜索成功：{sum(entry.get('status') == 'ok' for entry in queries)}/{len(queries)}；源站异常或未识别公告列表：{sum(entry.get('status') != 'ok' for entry in sources)} 页",
             f"- 正文/附件待核验：{sum(bool(entry.get('warnings')) for entry in details)} 条；待续读正文：{len(scan_report.get('details_deferred', []))} 条",
             f"- 连续失败转人工核验：{len(scan_report.get('manual_review', []))} 条（明细保留在附件，不按无关项目丢弃）",
@@ -1914,13 +2040,15 @@ def run_alerts(
     today = datetime.now(SHANGHAI_TIME).date()
     items = collect_alert_items(settings, progress=progress)
     _emit_progress(progress, f"抓取完成，原始结果 {len(items)} 条，开始筛选...")
-    eligible_items = filter_items_by_relevance(items, min_score=settings.min_relevance_score)
     state = load_state(settings.state_file)
     pending_delivery = state.get("pending_delivery", [])
     if not isinstance(pending_delivery, list):
         raise BidAlertConfigError("Invalid pending delivery queue")
     retries = [restore_alert(row) for row in pending_delivery]
-    candidates = dedupe_items(eligible_items + retries)
+    candidates = dedupe_items(
+        filter_items_by_relevance(items, min_score=settings.min_relevance_score)
+        + filter_items_by_relevance(retries, min_score=settings.min_relevance_score)
+    )
     eligible_items, dates = filter_recent_notices(candidates, today=today)
     unverified_ids = {row["item_id"] for row in dates["unverified"]}
     unverified_retries = [asdict(item) for item in retries if item_id(item) in unverified_ids]
@@ -2017,8 +2145,9 @@ def main(argv: list[str] | None = None) -> int:
                 "registry_file": str(settings.broker_registry_file),
                 "broker_count": len(brokers), "query_count": len(queries),
                 "brokers_with_configured_sources": sum(bool(broker.procurement_urls) for broker in brokers),
+                "brokers_with_targeted_search": sum(bool(broker.procurement_search_hosts) for broker in brokers),
                 "note": "这是离线任务计划，不代表网络访问成功或公告已完整捕获。",
-                "brokers": [{"name": broker.name, "aliases": list(broker.aliases), "queries": [query for label, _, query in queries if label == f"券商覆盖:{broker.name}"], "procurement_urls": list(broker.procurement_urls), "source_status": "configured_not_guaranteed" if broker.procurement_urls else "pending_source_verification"} for broker in brokers],
+                "brokers": [{"name": broker.name, "aliases": list(broker.aliases), "queries": [query for label, _, query in queries if label == f"券商覆盖:{broker.name}"], "procurement_urls": list(broker.procurement_urls), "procurement_search_hosts": list(broker.procurement_search_hosts), "source_status": "configured_not_guaranteed" if broker.procurement_urls else "targeted_search" if broker.procurement_search_hosts else "pending_source_verification"} for broker in brokers],
             }
             plan_path = Path(args.report_file) if args.report_file else settings.state_file.parent / "coverage-plan.json"
             save_state(plan_path, plan)

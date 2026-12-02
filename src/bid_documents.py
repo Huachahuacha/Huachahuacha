@@ -343,9 +343,10 @@ def enrich_document(url: str, title: str, timeout_seconds: int) -> DocumentResul
         warnings = ("正文超过100000字符，已截断",) if len(text) > MAX_TEXT_CHARS else ()
         return DocumentResult(text[:MAX_TEXT_CHARS], warnings=warnings)
 
+    page = _decode(data, content_type)
     parser = _NoticeHTML()
     try:
-        parser.feed(_decode(data, content_type))
+        parser.feed(page)
     except (ValueError, AssertionError) as exc:
         return DocumentResult("", warnings=(f"HTML正文解析失败（{type(exc).__name__}），需人工核验",))
     texts = [parser.notice_text()]
@@ -382,4 +383,9 @@ def enrich_document(url: str, title: str, timeout_seconds: int) -> DocumentResul
         warnings.append("正文超过100000字符，已截断")
     if not text:
         warnings.append("未读取到公告正文，可能需要动态加载或登录，需人工核验")
-    return DocumentResult(text[:MAX_TEXT_CHARS], tuple(candidates), tuple(warnings), published=parser.publication_date())
+    published = parser.publication_date()
+    if urlsplit(final_url).hostname == "www.ztfsec.com" and urlsplit(final_url).path == "/detail":
+        match = re.search(r"""<div\b[^>]*class=["'][^"']*\btit-bar\b[^"']*["'][^>]*>\s*<span>\s*(20\d{2}-\d{2}-\d{2})\s*</span>""", page)
+        if match:
+            published = match.group(1)
+    return DocumentResult(text[:MAX_TEXT_CHARS], tuple(candidates), tuple(warnings), published=published)

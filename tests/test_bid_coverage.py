@@ -23,6 +23,7 @@ from src.bid_alerts import (
     item_id,
     load_state,
     mark_seen,
+    parse_changjiang_records,
     parse_galaxy_records,
     parse_public_html_items,
     run_alerts,
@@ -101,24 +102,27 @@ def rss(items: list[AlertItem]) -> str:
     return f"<rss><channel>{entries}</channel></rss>"
 
 
-def test_official_registry_has_all_150_entries_and_each_gets_every_search_topic() -> None:
+def test_official_registry_has_all_151_entries_and_each_gets_every_search_topic() -> None:
     payload = json.loads(DEFAULT_REGISTRY.read_text(encoding="utf-8"))
     brokers = load_brokers(DEFAULT_REGISTRY)
     names = {broker.name for broker in brokers}
 
-    assert len(brokers) == len(names) == payload["provenance"]["entry_count"] == 150
-    assert payload["as_of"] == "2026-09"
+    assert len(brokers) == len(names) == payload["provenance"]["entry_count"] == 151
+    assert payload["as_of"] == "2026-10"
     assert "www.csrc.gov.cn" in payload["source_url"]
     assert "中国国际金融股份有限公司" in names
+    assert "瑞穗证券（中国）有限公司" in names
     queries = build_broker_queries(brokers, "after:2025-01-01")
     counts = Counter(label for label, _, _ in queries)
     assert {"专家", "投研 咨询", "智库"}.issubset(BROKER_SEARCH_TOPICS)
     for broker in brokers:
-        assert counts[f"券商覆盖:{broker.name}"] == len(BROKER_SEARCH_TOPICS) * len(broker.search_names)
+        assert counts[f"券商覆盖:{broker.name}"] == len(BROKER_SEARCH_TOPICS) * len(broker.search_names) + 2 * len(broker.procurement_search_hosts)
         actual_queries = {query for label, _, query in queries if label == f"券商覆盖:{broker.name}"}
         for name in broker.search_names:
             for topic in BROKER_SEARCH_TOPICS:
                 assert f'"{name}" {topic} after:2025-01-01' in actual_queries
+        for host in broker.procurement_search_hosts:
+            assert f'site:{host} "{broker.search_names[0]}" 专家 after:2025-01-01' in actual_queries
     assert any('"中国国际金融" 专家 ' in query for _, _, query in queries)
 
 
@@ -466,7 +470,7 @@ def test_selected_but_failed_document_is_retried_after_disappearing_from_search(
     assert candidate.link not in second_report["document_retry_counts"]
 
 
-def test_generic_broker_procurement_with_failed_body_is_retained_for_review(monkeypatch, tmp_path) -> None:
+def test_generic_broker_procurement_with_failed_body_is_retained_in_report(monkeypatch, tmp_path) -> None:
     report_path = tmp_path / "coverage.json"
     candidate = item("中信证券年度服务采购公告")
     settings = settings_for(tmp_path, broker_registry_file=registry_file(tmp_path), audit_report_file=report_path, fetch_details=True)
@@ -477,11 +481,54 @@ def test_generic_broker_procurement_with_failed_body_is_retained_for_review(monk
 
     assert len(results) == 1
     assert results[0].matched_brokers == ("中信证券股份有限公司",)
-    assert results[0].review_required
-    assert filter_items_by_relevance(results, min_score=5) == results
+    assert not results[0].review_required
+    assert filter_items_by_relevance(results, min_score=5) == []
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["partial"]
     assert report["details_deferred"] == [candidate.link]
+
+
+def test_navigation_expert_system_never_creates_an_alert_even_on_retry(monkeypatch, tmp_path) -> None:
+    settings = settings_for(tmp_path, broker_registry_file=registry_file(tmp_path))
+    facilities = item("中信证券保洁服务采购公告", body="采购系统 企业管理后台 专家系统 开标系统")
+    target = item("中信证券专家访谈服务采购公告", index=2)
+    monkeypatch.setattr("src.bid_alerts.fetch_feed", lambda *args, **kwargs: rss([facilities]))
+    parsed = collect_alert_items(settings)
+    assert not parsed[0].review_required
+    save_state(settings.state_file, {"seen_ids": {}, "pending_delivery": [asdict(replace(facilities, review_required=True)), asdict(target)]})
+    sent = []
+    monkeypatch.setattr("src.bid_alerts.send_email", lambda _, batch, **kwargs: sent.extend(batch))
+
+    assert run_alerts(settings) == (1, 1)
+    assert sent == [target]
+
+
+def test_dated_source_rows_do_not_inherit_a_neighboring_announcements_date() -> None:
+    url = "https://www.crsec.com.cn/link/info11.html"
+    page = """
+    <ul><li><a title="新采购公告" href="/content/details120_240.html"><span>2026-12-02</span></a></li>
+    <li><a title="旧采购结果公告" href="https://cms.crsec.com.cn:8010/files/file/old.pdf"><span>2026-11-27</span></a></li>
+    <li><a href="/link/info11_2.html">下一页</a></li></ul>
+    """
+    rows = parse_public_html_items(page, source_url=url)
+
+    assert [(row.title, row.link, row.notice_published) for row in rows] == [
+        ("新采购公告", "https://www.crsec.com.cn/content/details120_240.html", "2026-12-02"),
+        ("旧采购结果公告", "https://cms.crsec.com.cn:8010/files/file/old.pdf", "2026-11-27"),
+    ]
+
+
+def test_changjiang_public_list_uses_the_visible_publication_date_and_next_page() -> None:
+    url = "https://www.95579.com/servlet/json?funcNo=501001&catalogId=75&curtPageNo=1&numPerPage=9"
+    body = json.dumps({"error_no": "0", "results": [{"currentPage": 1, "totalPages": 2, "data": [
+        {"title": "采购项目招标公告", "url": "/main/a/20261110/39770.shtml", "type": "0",
+         "create_date": "2026-11-10 ", "publish_date": "2026-11-11 08:30:04"},
+    ]}]})
+    rows, next_url = parse_changjiang_records(body, url)
+    assert [(row.link, row.notice_published) for row in rows] == [
+        ("https://www.95579.com/main/a/20261110/39770.shtml", "2026-11-10"),
+    ]
+    assert next_url == url.replace("curtPageNo=1", "curtPageNo=2")
 
 
 def test_first_successful_body_after_summary_baseline_is_an_update(monkeypatch, tmp_path) -> None:

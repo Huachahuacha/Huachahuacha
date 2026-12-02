@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit
 
 DEFAULT_REGISTRY = Path(__file__).resolve().parents[1] / "data/bid-alerts/brokers.json"
 BROKER_SEARCH_TOPICS = ("专家", "访谈", "投研 咨询", "研究 咨询", "智库", "顾问 服务")
-RESEARCH_TERMS = ("专家", "访谈", "智库", "投研", "研究咨询", "外部研究", "调研咨询", "顾问服务")
+RESEARCH_TERMS = ("专家访谈", "专家纪要", "访谈服务", "智库咨询", "投研咨询", "投研服务", "研究咨询", "外部研究", "调研咨询")
 PROCUREMENT_TERMS = ("采购", "招标", "供应商", "征集", "选聘", "磋商", "谈判", "入围", "成交", "中标", "询价", "比选")
 
 
@@ -19,6 +19,7 @@ class Broker:
     name: str
     aliases: tuple[str, ...] = ()
     procurement_urls: tuple[str, ...] = ()
+    procurement_search_hosts: tuple[str, ...] = ()
 
     @property
     def search_names(self) -> tuple[str, ...]:
@@ -49,11 +50,14 @@ def load_brokers(path: Path | None) -> tuple[Broker, ...]:
         seen.add(name)
         aliases = row.get("aliases", [])
         urls = row.get("procurement_urls", [])
+        hosts = row.get("procurement_search_hosts", [])
         if not isinstance(aliases, list) or not all(isinstance(value, str) and value.strip() for value in aliases):
             raise ValueError(f"Invalid aliases for {name}")
         if not isinstance(urls, list) or not all(isinstance(value, str) and urlsplit(value).scheme in {"http", "https"} for value in urls):
             raise ValueError(f"Invalid procurement URLs for {name}")
-        brokers.append(Broker(name, tuple(aliases), tuple(urls)))
+        if not isinstance(hosts, list) or not all(isinstance(host, str) and re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", host) for host in hosts):
+            raise ValueError(f"Invalid procurement search hosts for {name}")
+        brokers.append(Broker(name, tuple(aliases), tuple(urls), tuple(hosts)))
     return tuple(brokers)
 
 
@@ -67,6 +71,13 @@ def build_broker_queries(brokers: tuple[Broker, ...], suffix: str) -> list[tuple
                 if suffix:
                     query += f" {suffix.strip()}"
                 queries.append((f"券商覆盖:{broker.name}", "", query))
+        for host in broker.procurement_search_hosts:
+            name = broker.search_names[0].replace('"', " ").strip()
+            for topic in ("专家", "外部研究"):
+                query = f'site:{host} "{name}" {topic}'
+                if suffix:
+                    query += f" {suffix.strip()}"
+                queries.append((f"券商覆盖:{broker.name}", host, query))
     return list(dict.fromkeys(queries))
 
 

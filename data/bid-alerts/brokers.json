@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "as_of": "2026-09",
-  "retrieved_at": "2026-10-29T14:29:30+08:00",
-  "source_url": "https://www.csrc.gov.cn/csrc/c101860/c1029659/1029659/files/%E8%AF%81%E5%88%B8%E5%85%AC%E5%8F%B8%E5%90%8D%E5%BD%95%EF%BC%882026%E5%B9%B49%E6%9C%88%EF%BC%89.xls",
+  "as_of": "2026-10",
+  "retrieved_at": "2026-12-02T11:06:03+08:00",
+  "source_url": "https://www.csrc.gov.cn/csrc/c101860/c1029659/1029659/files/%E8%AF%81%E5%88%B8%E5%85%AC%E5%8F%B8%E5%90%8D%E5%BD%95%EF%BC%882026%E5%B9%B410%E6%9C%88%EF%BC%89.xls",
   "provenance": {
     "publisher": "中国证券监督管理委员会",
-    "title": "证券公司名录（2026年9月）",
+    "title": "证券公司名录（2026年10月）",
     "page_url": "https://www.csrc.gov.cn/csrc/c101860/c1029659/content.shtml",
-    "source_sha256": "5f3de07aee7cc2a7c8470cd24979caaf5247a3a035e5f1f5c23e0f2962cafacb",
-    "source_bytes": 44544,
+    "source_sha256": "cf0398c5c34f7a5c4680a42e014c5144bc965e5149f04f4e4fd2fc4dcb7409aa",
+    "source_bytes": 45056,
     "source_sheet": "Sheet1",
-    "entry_count": 150,
+    "entry_count": 151,
     "scope_note": "完整保留官方名录中证券公司及单列资产管理机构，不将记录数量视为独立券商集团数量。",
     "aliases_policy": "机械移除法律形式尾缀作为基础检索别名；另行核实的品牌和历史检索别名及其关系见source-evidence.json，不能据别名推断独立法律主体仍存续。",
     "coverage_note": "名录用于逐家检索计划，不代表对应券商已成功检索或官方采购入口已接入；采购入口为空的记录仍待核验。",
@@ -36,8 +36,13 @@
       "aliases": [
         "国投证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.sdicc.com.cn/"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "sdic-public-procurement"
+      ]
     },
     {
       "id": "csrc-1613de777984",
@@ -81,7 +86,10 @@
         "财信证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "pms.hnchasing.com"
+      ]
     },
     {
       "id": "csrc-3324fa914890",
@@ -133,7 +141,10 @@
         "长城证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "ec.chng.com.cn"
+      ]
     },
     {
       "id": "csrc-f9f54d4c5c0e",
@@ -165,8 +176,13 @@
       "aliases": [
         "长江证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.95579.com/servlet/json?funcNo=501001&catalogId=75&curtPageNo=1&numPerPage=9"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-cee434b6fb28"
+      ]
     },
     {
       "id": "csrc-30db92b3409b",
@@ -254,7 +270,10 @@
         "东北证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.nesc.cn"
+      ]
     },
     {
       "id": "csrc-ca1323c5c90c",
@@ -265,7 +284,10 @@
         "东方证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "supplier.dfzq.com.cn"
+      ]
     },
     {
       "id": "csrc-8dfa7ce7d95d",
@@ -287,7 +309,10 @@
         "东莞证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.365trade.com.cn"
+      ]
     },
     {
       "id": "csrc-fd0eb85a5405",
@@ -309,7 +334,10 @@
         "东兴证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.china-tender.com.cn"
+      ]
     },
     {
       "id": "csrc-9bf8dc8da71b",
@@ -341,8 +369,13 @@
       "aliases": [
         "光大证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://purms.ebscn.com/web/gdweb/shop/index.do"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-01c48df4ff9c"
+      ]
     },
     {
       "id": "csrc-1a401007141b",
@@ -370,8 +403,15 @@
       "aliases": [
         "广发证券资产管理（广东）"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://gfjc.gf.com.cn/gyszjgg/index.jhtml",
+        "https://gfjc.gf.com.cn/cggg/index.jhtml",
+        "https://gfjc.gf.com.cn/jggg/index.jhtml"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "gf-public-procurement"
+      ]
     },
     {
       "id": "csrc-9b90a005ad37",
@@ -382,7 +422,10 @@
         "中信证券华南"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.citics.com"
+      ]
     },
     {
       "id": "csrc-ea69363b6bbb",
@@ -404,7 +447,10 @@
         "国海证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.gigeps.com"
+      ]
     },
     {
       "id": "csrc-3090d7250df6",
@@ -425,8 +471,13 @@
       "aliases": [
         "国开证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://cg.cdb.com.cn/cmscaigou/index.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-b94ef16262c5"
+      ]
     },
     {
       "id": "csrc-0e37f7d6f98f",
@@ -448,7 +499,11 @@
         "国盛证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.jxgqcg.com",
+        "jxic.jczh.com"
+      ]
     },
     {
       "id": "csrc-cd4a8a5020d2",
@@ -464,10 +519,13 @@
         "海通证券股份有限公司"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification",
+      "coverage_status": "targeted_search",
       "alias_provenance_urls": [
         "https://www.sse.com.cn/disclosure/announcement/general/c/c_20250407_10776862.shtml",
         "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-05-20/143301_20250520_HOS2.pdf"
+      ],
+      "procurement_search_hosts": [
+        "gqcg.shggzy.com"
       ]
     },
     {
@@ -489,8 +547,13 @@
       "aliases": [
         "国元证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://xxzx.gyzq.com.cn/main/enterGY/xxgk/cggs/index.shtml"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-c3d00c1e5c5a"
+      ]
     },
     {
       "id": "csrc-f221ea038fca",
@@ -500,8 +563,13 @@
       "aliases": [
         "中天国富证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.ztfsec.com/counseling?type=3"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-f221ea038fca"
+      ]
     },
     {
       "id": "csrc-df6a177bb6ab",
@@ -523,7 +591,10 @@
         "金融街证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.365trade.com.cn"
+      ]
     },
     {
       "id": "csrc-50686dbad400",
@@ -534,7 +605,10 @@
         "红塔证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.gmgitc.com"
+      ]
     },
     {
       "id": "csrc-162438dfb675",
@@ -545,7 +619,10 @@
         "天府证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "zb.shudaojt.com"
+      ]
     },
     {
       "id": "csrc-d02377c837d7",
@@ -556,7 +633,10 @@
         "华安证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.hazq.com"
+      ]
     },
     {
       "id": "csrc-63369afc83eb",
@@ -567,7 +647,10 @@
         "华宝证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.baohuabidding.cn"
+      ]
     },
     {
       "id": "csrc-c133a39ce999",
@@ -589,7 +672,10 @@
         "华福证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "dzcg.hfzq.com.cn"
+      ]
     },
     {
       "id": "csrc-e7c5a0ff8f0e",
@@ -600,7 +686,10 @@
         "华金证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.zhaeec.com"
+      ]
     },
     {
       "id": "csrc-7cf82aea02c0",
@@ -622,7 +711,10 @@
         "华龙证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "manage.gsei.com.cn"
+      ]
     },
     {
       "id": "csrc-f461ef95bae5",
@@ -632,8 +724,13 @@
       "aliases": [
         "国新证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.crsec.com.cn/link/info11.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-f461ef95bae5"
+      ]
     },
     {
       "id": "csrc-a4caabf5ce74",
@@ -677,7 +774,10 @@
         "华西证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.hx168.com.cn"
+      ]
     },
     {
       "id": "csrc-d75be32d330f",
@@ -710,7 +810,10 @@
         "江海证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "hrbggzy.harbin.gov.cn"
+      ]
     },
     {
       "id": "csrc-a434c7ae5145",
@@ -754,7 +857,10 @@
         "开源证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "qyzb.shccmg.com"
+      ]
     },
     {
       "id": "csrc-76129db97855",
@@ -798,7 +904,10 @@
         "南京证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "njzq.com.cn"
+      ]
     },
     {
       "id": "csrc-852e2710976a",
@@ -831,7 +940,10 @@
         "中泰证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "ztjzcg.zts.com.cn"
+      ]
     },
     {
       "id": "csrc-e69b17240219",
@@ -875,7 +987,10 @@
         "山西证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.sxzq.com"
+      ]
     },
     {
       "id": "csrc-56670b093303",
@@ -885,8 +1000,13 @@
       "aliases": [
         "上海东方证券资产管理"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://dfham.com/dfhong/xinxi/index.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-56670b093303"
+      ]
     },
     {
       "id": "csrc-2886389085d0",
@@ -896,8 +1016,16 @@
       "aliases": [
         "上海光大证券资产管理"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://purms.ebscn.com/web/gdweb/shop/index.do"
+      ],
+      "coverage_status": "targeted_search",
+      "source_evidence_ids": [
+        "public-procurement-csrc-01c48df4ff9c"
+      ],
+      "procurement_search_hosts": [
+        "purms.ebscn.com"
+      ]
     },
     {
       "id": "csrc-758318b2e203",
@@ -930,7 +1058,10 @@
         "上海证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.shzq.com"
+      ]
     },
     {
       "id": "csrc-b8c788c18381",
@@ -941,7 +1072,10 @@
         "申万宏源西部证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "365trade.com.cn"
+      ]
     },
     {
       "id": "csrc-ffeb358ad5bd",
@@ -963,7 +1097,10 @@
         "申万宏源证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.e-bidding.org"
+      ]
     },
     {
       "id": "csrc-d10a17931a7c",
@@ -974,7 +1111,10 @@
         "世纪证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.csco.com.cn"
+      ]
     },
     {
       "id": "csrc-98f1c0e8dbc2",
@@ -996,7 +1136,10 @@
         "太平洋证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.tpyzq.com"
+      ]
     },
     {
       "id": "csrc-dceacb4ac5b1",
@@ -1006,8 +1149,13 @@
       "aliases": [
         "天风证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.tfzq.com/qtxxgs.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-dceacb4ac5b1"
+      ]
     },
     {
       "id": "csrc-970e7118df29",
@@ -1018,7 +1166,10 @@
         "万和证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.whzq.com.cn"
+      ]
     },
     {
       "id": "csrc-ce9ef7057831",
@@ -1029,7 +1180,10 @@
         "万联证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.wlzq.cn"
+      ]
     },
     {
       "id": "csrc-62807069f7a6",
@@ -1051,7 +1205,10 @@
         "西部证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "stbid.stdzzb.com"
+      ]
     },
     {
       "id": "csrc-0f428b54e24d",
@@ -1072,8 +1229,15 @@
       "aliases": [
         "西南证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://cpms.swsc.com.cn:8090/cms/cmscaigougg/index.html",
+        "https://cpms.swsc.com.cn:8090/cms/cmstongzhi/index.html",
+        "https://cpms.swsc.com.cn:8090/cms/cmsjieguogg/index.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-1f030d5209b3"
+      ]
     },
     {
       "id": "csrc-a901968dbaab",
@@ -1094,8 +1258,13 @@
       "aliases": [
         "诚通证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.cctgsc.com.cn/zbgsindex"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "public-procurement-csrc-360648415ae2"
+      ]
     },
     {
       "id": "csrc-f86f7350a352",
@@ -1106,7 +1275,11 @@
         "信达证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "mws.cinda.com.cn",
+        "www.cinda.com.cn"
+      ]
     },
     {
       "id": "csrc-7a47d756b86e",
@@ -1117,7 +1290,10 @@
         "兴业证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.xyzq.com.cn"
+      ]
     },
     {
       "id": "csrc-c30f97aec313",
@@ -1128,7 +1304,10 @@
         "兴证证券资产管理"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.xyzq.com.cn"
+      ]
     },
     {
       "id": "csrc-9d20c46870f1",
@@ -1205,7 +1384,10 @@
         "浙商证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "cncico.zjgzzc.com"
+      ]
     },
     {
       "id": "csrc-9fff24fdf405",
@@ -1271,7 +1453,10 @@
         "中国中金财富证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.chengezhao.com"
+      ]
     },
     {
       "id": "csrc-b3cb4dd1a3e7",
@@ -1304,7 +1489,10 @@
         "中天证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.iztzq.com"
+      ]
     },
     {
       "id": "csrc-5cdabf8785e4",
@@ -1325,8 +1513,14 @@
       "aliases": [
         "中信证券（山东）"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.citics.com/newsite/xxgs/cgxmjg/",
+        "https://www.citics.com/newsite/xxgs/cgxmjg/index_1.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "citics-public-procurement"
+      ]
     },
     {
       "id": "csrc-47aa9b9e629a",
@@ -1394,7 +1588,10 @@
         "中原证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.ccnew.com"
+      ]
     },
     {
       "id": "csrc-a101eef90909",
@@ -1449,7 +1646,10 @@
         "申港证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.shgsec.com"
+      ]
     },
     {
       "id": "csrc-0fe017e447a0",
@@ -1531,7 +1731,10 @@
         "金圆统一证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.jypscnet.com"
+      ]
     },
     {
       "id": "csrc-44e9d09aa83e",
@@ -1542,7 +1745,10 @@
         "甬兴证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.yongxingsec.com"
+      ]
     },
     {
       "id": "csrc-5597bcfda7a1",
@@ -1651,8 +1857,14 @@
       "aliases": [
         "中信证券资产管理"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.citics.com/newsite/xxgs/cgxmjg/",
+        "https://www.citics.com/newsite/xxgs/cgxmjg/index_1.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "source_evidence_ids": [
+        "citics-public-procurement"
+      ]
     },
     {
       "id": "csrc-9aa0e83b2947",
@@ -1685,7 +1897,12 @@
         "华安证券资产管理"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "www.hazq.com",
+        "www.xinecai.com",
+        "www.ahtba.org.cn"
+      ]
     },
     {
       "id": "csrc-234a6dcdd597",
@@ -1727,6 +1944,17 @@
       "jurisdiction": "深圳",
       "aliases": [
         "国信证券资产管理"
+      ],
+      "procurement_urls": [],
+      "coverage_status": "pending_verification"
+    },
+    {
+      "id": "csrc-9986a4d40773",
+      "name": "瑞穗证券（中国）有限公司",
+      "official_sequence": 151,
+      "jurisdiction": "北京",
+      "aliases": [
+        "瑞穗证券（中国）"
       ],
       "procurement_urls": [],
       "coverage_status": "pending_verification"

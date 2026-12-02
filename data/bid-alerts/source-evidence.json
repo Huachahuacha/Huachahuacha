@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-10-29",
+  "checked_on": "2026-12-02",
   "checked_timezone": "Asia/Shanghai",
   "registry_reference": "data/bid-alerts/brokers.json",
   "verification_note": "来源官方性核实与单次访问观测，不等于全国覆盖、每天可用、历史完整或不漏报；configured_not_guaranteed仅表示已配置。",
@@ -9,7 +9,9 @@
     {
       "id": "citics-public-procurement",
       "broker_names": [
-        "中信证券股份有限公司"
+        "中信证券股份有限公司",
+        "中信证券（山东）有限责任公司",
+        "中信证券资产管理有限公司"
       ],
       "title": "中信证券官网采购项目结果公示（同时发布供应商征集）",
       "official_provenance_url": "https://www.cs.ecitic.com/newsite/xxgs/cgxmjg/202607/t20260710_1214288.html",
@@ -30,12 +32,25 @@
       ],
       "limitations": [
         "仅配置已核实列表和第二页，历史翻页与完整召回仍需每日运行核验。"
+      ],
+      "shared_platform_evidence": [
+        {
+          "broker_name": "中信证券（山东）有限责任公司",
+          "url": "https://www.citics.com/newsite/xxgs/cgxmjg/202611/t20261126_1219085.html",
+          "observation": "中信证券官网采购栏目公开发布山东公司采购公告。"
+        },
+        {
+          "broker_name": "中信证券资产管理有限公司",
+          "url": "https://www.cs.ecitic.com/newsite/xxgs/cgxmjg/202511/t20251125_1204733.html",
+          "observation": "母公司既有采购栏目公开发布中信资管供应商征集公告。"
+        }
       ]
     },
     {
       "id": "gf-public-procurement",
       "broker_names": [
-        "广发证券股份有限公司"
+        "广发证券股份有限公司",
+        "广发证券资产管理（广东）有限公司"
       ],
       "title": "广发证券采购平台",
       "official_provenance_url": "https://gfjc.gf.com.cn/gyszjgg/10955.jhtml",
@@ -68,6 +83,13 @@
       "limitations": [
         "默认Python User-Agent曾返回403，改为现有扫描器User-Agent后返回200；仍需持续记录HTTP阻断和重试结果。",
         "正式投标邀请可能需要供应商资格和注册，仅公开征集不等于获得邀请。"
+      ],
+      "shared_platform_evidence": [
+        {
+          "broker_name": "广发证券资产管理（广东）有限公司",
+          "url": "https://gfjc.gf.com.cn/gyszjgg/13240.jhtml",
+          "observation": "广发资管为采购人的征集公告在广发证券采购平台公开。"
+        }
       ]
     },
     {
@@ -224,7 +246,8 @@
     {
       "id": "sdic-public-procurement",
       "broker_names": [
-        "国投证券资产管理有限公司"
+        "国投证券资产管理有限公司",
+        "国投证券股份有限公司"
       ],
       "title": "国投集团电子采购平台（集团共用入口）",
       "official_provenance_url": "https://www.sdicc.com.cn/cgxx/ggDetail?gcGuid=b32e0b72-4646-4e98-ba2b-5f3660324cbf&ggGuid=ab9abdea-3c88-498c-9d5f-6887a3284aa8",
@@ -243,6 +266,13 @@
       ],
       "limitations": [
         "集团共用门户，不是资管公司专属采购列表；配入该URL不证明完整覆盖国投证券及集团全部项目。"
+      ],
+      "shared_platform_evidence": [
+        {
+          "broker_name": "国投证券股份有限公司",
+          "url": "https://www.sdicc.com.cn/cgxx/ggList",
+          "observation": "国投证券母公司与资管共享集团采购平台。"
+        }
       ]
     },
     {
@@ -309,6 +339,236 @@
       "limitations": [
         "未加入已配置直抓入口，需确认可用访问方式或其他官方采购渠道。"
       ]
+    },
+    {
+      "id": "public-procurement-csrc-cee434b6fb28",
+      "broker_names": [
+        "长江证券股份有限公司"
+      ],
+      "title": "长江证券招标公告",
+      "official_provenance_url": "https://www.95579.com/main/a/20261110/39770.shtml",
+      "urls": [
+        "https://www.95579.com/servlet/json?funcNo=501001&catalogId=75&curtPageNo=1&numPerPage=9"
+      ],
+      "source_type": "json_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://www.95579.com/servlet/json?funcNo=501001&catalogId=75&curtPageNo=1&numPerPage=9",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "公开页面调用该 GET 接口。两页各9条，明确以网页模板展示的 create_date 为发布日期。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-01c48df4ff9c",
+      "broker_names": [
+        "光大证券股份有限公司",
+        "上海光大证券资产管理有限公司"
+      ],
+      "title": "光大证券集中采购管理平台",
+      "official_provenance_url": "https://gdai.ebscn.com/web/gdweb/index/businessShow.do?articleId=96d0a1c62c684c7fbb37791fcf58d9e0",
+      "urls": [
+        "https://purms.ebscn.com/web/gdweb/shop/index.do"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://purms.ebscn.com/web/gdweb/shop/index.do",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "按首页各栏目公告行日期采集。非首页的招标截止不作发布日期。首页展示数量有限。"
+        }
+      ],
+      "shared_platform_evidence": [
+        {
+          "broker_name": "上海光大证券资产管理有限公司",
+          "url": "https://gdai.ebscn.com/web/gdweb/index/businessShow.do?articleId=96d0a1c62c684c7fbb37791fcf58d9e0",
+          "observation": "2026-01-09 原公告明确采购人为上海光大证券资产管理有限公司。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-b94ef16262c5",
+      "broker_names": [
+        "国开证券股份有限公司"
+      ],
+      "title": "国家开发银行采购平台",
+      "official_provenance_url": "https://cg.cdb.com.cn/cmscaigou/1ed4ad8d953840e1a25c3d7b4e695299.html",
+      "urls": [
+        "https://cg.cdb.com.cn/cmscaigou/index.html"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://cg.cdb.com.cn/cmscaigou/index.html",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "首页和第2、3页公开可读。采集标题含国开证券的公告，第3页样本为2026-11-03会议系统采购。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-c3d00c1e5c5a",
+      "broker_names": [
+        "国元证券股份有限公司"
+      ],
+      "title": "国元证券官网采购公告",
+      "official_provenance_url": "https://xxzx.gyzq.com.cn/main/enterGY/xxgk/cggs/index.shtml",
+      "urls": [
+        "https://xxzx.gyzq.com.cn/main/enterGY/xxgk/cggs/index.shtml"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://xxzx.gyzq.com.cn/main/enterGY/xxgk/cggs/index.shtml",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "首页公告有同一行标题、详情链接及日期。仅验证首页，更多按钮需后续适配。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-f221ea038fca",
+      "broker_names": [
+        "中天国富证券有限公司"
+      ],
+      "title": "中天国富证券官网公司公告",
+      "official_provenance_url": "https://www.ztfsec.com/detail?id=1829",
+      "urls": [
+        "https://www.ztfsec.com/counseling?type=3"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://www.ztfsec.com/counseling?type=3",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "公开分页可读。列表只显示月日，完整发布日期从公告详情标题下取。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-f461ef95bae5",
+      "broker_names": [
+        "国新证券股份有限公司"
+      ],
+      "title": "国新证券官网采购信息公示",
+      "official_provenance_url": "https://www.crsec.com.cn/content/details1892862062950461442_2127704073172545538.html",
+      "urls": [
+        "https://www.crsec.com.cn/link/info11.html"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://www.crsec.com.cn/link/info11.html",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "首页及次页可读，标题、日期、详情或公告附件按同行配对。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-56670b093303",
+      "broker_names": [
+        "上海东方证券资产管理有限公司"
+      ],
+      "title": "东方红资管官网信息公示",
+      "official_provenance_url": "https://dfham.com/dfhong/xinxi/index.html",
+      "urls": [
+        "https://dfham.com/dfhong/xinxi/index.html"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://dfham.com/dfhong/xinxi/index.html",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "官网公示页含采购标签和PDF公告，按同行日期处理。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-dceacb4ac5b1",
+      "broker_names": [
+        "天风证券股份有限公司"
+      ],
+      "title": "天风证券官网其他信息公示",
+      "official_provenance_url": "https://www.tfzq.com/2127959685108609026.html",
+      "urls": [
+        "https://www.tfzq.com/qtxxgs.html"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://www.tfzq.com/qtxxgs.html",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "首页公告卡片的日期由年月及日组合，标题从同一公告卡片取得。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-1f030d5209b3",
+      "broker_names": [
+        "西南证券股份有限公司"
+      ],
+      "title": "西南证券集中采购平台",
+      "official_provenance_url": "https://cpms.swsc.com.cn:8090/cms/cmstongzhi/47c748d9bee04a1db77094d10bc222d0.html",
+      "urls": [
+        "https://cpms.swsc.com.cn:8090/cms/cmscaigougg/index.html",
+        "https://cpms.swsc.com.cn:8090/cms/cmstongzhi/index.html",
+        "https://cpms.swsc.com.cn:8090/cms/cmsjieguogg/index.html"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://cpms.swsc.com.cn:8090/cms/cmscaigougg/index.html",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "三个公开列表分别为集中采购、零星采购寻源、结果。已验证同一行日期及静态下一页。"
+        }
+      ]
+    },
+    {
+      "id": "public-procurement-csrc-360648415ae2",
+      "broker_names": [
+        "诚通证券股份有限公司"
+      ],
+      "title": "诚通证券官网招标公示",
+      "official_provenance_url": "https://www.cctgsc.com.cn/zbgsindex",
+      "urls": [
+        "https://www.cctgsc.com.cn/zbgsindex"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-02",
+      "access_checks": [
+        {
+          "url": "https://www.cctgsc.com.cn/zbgsindex",
+          "method": "公开 GET 及行级解析",
+          "http_status": 200,
+          "observation": "标题、公告链接、日期同处列表行。首页可读，历史翻页范围待验证。"
+        }
+      ]
     }
   ],
   "alias_evidence": [
@@ -345,6 +605,408 @@
       "publisher": "国泰海通证券股份有限公司（上交所披露）",
       "checked_on": "2026-10-29",
       "basis": "发行人公告记载2025-03-14吸收合并交割后承接海通证券全部业务、合同等；这些是被吸收合并主体的历史检索别名，不表示其仍是独立存续券商。"
+    }
+  ],
+  "targeted_search_sources": [
+    {
+      "broker_name": "财信证券股份有限公司",
+      "hosts": [
+        "pms.hnchasing.com"
+      ],
+      "source_url": "https://pms.hnchasing.com/",
+      "official_evidence_url": "https://www.chengezhao.com/cms/post/1/5/151240e5e34890b1e0502050d0df53c0/",
+      "notes": "已打开受托公诚管理咨询原公告。公告指定财信集团采购管理系统为公告、文件获取及交易入口，诚E招仅部分流程用途；官网入口直接读取未成功，需单独验证抓取。集团平台不是只含财信证券的专属列表。"
+    },
+    {
+      "broker_name": "长城证券股份有限公司",
+      "hosts": [
+        "ec.chng.com.cn"
+      ],
+      "source_url": "https://ec.chng.com.cn/",
+      "official_evidence_url": "https://zc.cbexepp.com.cn/freecms/site/bjs/cgxx/info/2024/463359.html?noticeType=001052,001053,001011,001012",
+      "notes": "已打开北京产权交易所阳光采购平台原文：招标人为长城证券，代理为华能北京招标分公司，公告明确指定中国华能电子商务平台发布、购标及递交。现workflow有华能site搜索限定，但无该平台直接扫描。仅由历史原公告核实指定渠道，不能断言覆盖长城所有采购。"
+    },
+    {
+      "broker_name": "东北证券股份有限公司",
+      "hosts": [
+        "www.nesc.cn"
+      ],
+      "source_url": "https://www.nesc.cn/main/alkintodz/newscenter/publicbidding/tender/index.shtml",
+      "official_evidence_url": "https://www.nesc.cn/main/alkintodz/newscenter/publicbidding/tender/index.shtml",
+      "notes": "已打开官方采购列表，含2026-11-27函证管理系统、10-29营业部装修等近期信息。官方正文样例https://www.nesc.cn/main/a/20260703/86430.shtml为投行业务管理信息系统法规检索功能及数据采购项目招标公示，发布日期2026-07-03。"
+    },
+    {
+      "broker_name": "东方证券股份有限公司",
+      "hosts": [
+        "supplier.dfzq.com.cn"
+      ],
+      "source_url": "https://supplier.dfzq.com.cn/suppliers-portal/page/supplier/announcement/bidding-list.html",
+      "official_evidence_url": "https://www.dfzq.com.cn/osoa/views/main/companyinfodisclosure/biddinginfo/index.shtml",
+      "notes": "已从东方证券官网招标信息页实际点击“新版招投标采购平台”，获得该供应商公告列表URL；该列表对网页读器返回412，需要另行验证读取。官方链接足以核实渠道，不代表本次已成功抓取动态公告。"
+    },
+    {
+      "broker_name": "东莞证券股份有限公司",
+      "hosts": [
+        "www.365trade.com.cn"
+      ],
+      "source_url": "https://www.365trade.com.cn/",
+      "official_evidence_url": "https://www.365trade.com.cn/jfwzb/777816.jhtml",
+      "notes": "原平台检索结果核实建成工程咨询受东莞证券委托发布该项目结果；直接打开正文未返回可读内容。只核实该受托项目所用平台，未定位东莞证券专属持续更新列表，不能视为对所有采购的统一覆盖。东莞官网为动态页面。"
+    },
+    {
+      "broker_name": "东兴证券股份有限公司",
+      "hosts": [
+        "www.china-tender.com.cn"
+      ],
+      "source_url": "https://www.china-tender.com.cn/zbgg/index.jhtml",
+      "official_evidence_url": "https://www.china-tender.com.cn/zbfw/134187.jhtml",
+      "notes": "已打开中技国际受东兴委托的原公告及平台招标采购公告列表；原文明确以中国通用招标网购买文件。列表包含各行业机构，须按采购主体过滤。仅证明存在该受托渠道，未证明东兴所有采购均在此发布。"
+    },
+    {
+      "broker_name": "中信证券华南股份有限公司",
+      "hosts": [
+        "www.citics.com"
+      ],
+      "source_url": "https://www.citics.com/ebscms/default/webfile/index.html",
+      "official_evidence_url": "https://www.chengezhao.com/cms/post/9/c/9c77f7de26c03493df30791bba9a1df4/",
+      "notes": "已打开公诚受中信证券华南委托发布的原公告，明确公告同步发布于中信智采云控、中信集团采购平台、诚E招等，文件购买及递交使用智采云控。是华南主体已核实共用渠道，不代表新增独立物理站点；是否已为母公司配置须在全量汇总去重。"
+    },
+    {
+      "broker_name": "国海证券股份有限公司",
+      "hosts": [
+        "www.gigeps.com"
+      ],
+      "source_url": "https://www.gigeps.com/cms/channel/xmgg4fw/index.htm",
+      "official_evidence_url": "https://www.gigeps.com/cms/channel/xmgg4hw/85201.htm",
+      "notes": "已打开广投集团原公告及采购公告栏目，原文采购人为国海证券，指定广西投资集团电子采购平台办理。当前货物栏目还可见2026-12-01国海证券五象数据中心网络安全监控和防护设备采购。平台有货物、工程、服务及招标多个栏目，不能只接货物页；应同时接入服务栏目。"
+    },
+    {
+      "broker_name": "国盛证券股份有限公司",
+      "hosts": [
+        "www.jxgqcg.com",
+        "jxic.jczh.com"
+      ],
+      "source_url": "https://www.jxgqcg.com/",
+      "official_evidence_url": "https://jxic.jczh.com/notice/330563",
+      "notes": "江投集团原采购平台检索全文明确采购人为国盛证券，并指定江西国企采购平台及精彩纵横发布。直接打开原页返回405，需采集适配；另已检索原平台2026-06-04 DevOps候选服务商招募等，说明还存在供应商招募形态。仅证明已用过指定渠道，未证明所有项目统一于此。"
+    },
+    {
+      "broker_name": "国泰海通证券股份有限公司",
+      "hosts": [
+        "gqcg.shggzy.com"
+      ],
+      "source_url": "https://gqcg.shggzy.com/jyxx/002001/002001001/bid_purchase.html",
+      "official_evidence_url": "https://gqcg.shggzy.com/jyxx/002001/002001001/20260720/f90c2aea-0e88-48c6-9a79-33785a571172.html",
+      "notes": "已打开上海国企采购平台本公司招标计划原文及公开招标栏目，采购主体明确国泰海通证券。线上workflow的supplier.gtht.com仅为site搜索限定而非直连，本次尚未取得券商官方链接确认该供应商域的证据，勿把二手迁移说法当已核实。新增核实的是上海国企采购渠道，是否全面需另验。"
+    },
+    {
+      "broker_name": "金融街证券股份有限公司",
+      "hosts": [
+        "www.365trade.com.cn"
+      ],
+      "source_url": "https://www.365trade.com.cn/ywlyzbcgpt.jhtml",
+      "official_evidence_url": "https://www.365trade.com.cn/zhwzb/818716.jhtml",
+      "notes": "已打开招标代理原始公告，明确受金融街证券委托并列中招联合为发布媒介；entry_url来自其“招标采购”菜单。该项目代理渠道不代表该券商全部项目均在同一平台。"
+    },
+    {
+      "broker_name": "红塔证券股份有限公司",
+      "hosts": [
+        "www.gmgitc.com"
+      ],
+      "source_url": "https://www.gmgitc.com/Bid/BidList?curNav=02",
+      "official_evidence_url": "https://www.gmgitc.com/BID/BidInfoDetail?SNID=93025",
+      "notes": "已打开代理机构原公告及招标栏目；公告明确红塔证券为招标人、国义招标受委托。另有云南木典平台线索，本轮未将二手转载当官方指定证据；已证实的国义渠道仅为样本项目。"
+    },
+    {
+      "broker_name": "天府证券有限责任公司",
+      "hosts": [
+        "zb.shudaojt.com"
+      ],
+      "source_url": "https://zb.shudaojt.com/",
+      "official_evidence_url": "https://zb.shudaojt.com/zbgg/20260224/cb2b3a01-f141-429e-9f35-5d180662daf7.html",
+      "notes": "通过集团采购平台原公告检索核实，招标人为天府证券，明确指定蜀道集采、中国招标投标公共服务和天府阳光发布。门户入口真实；日常抓取和证券公司筛选尚待配置核验。"
+    },
+    {
+      "broker_name": "华安证券股份有限公司",
+      "hosts": [
+        "www.hazq.com"
+      ],
+      "source_url": "https://www.hazq.com/main/a/20260629/18880.shtml",
+      "official_evidence_url": "https://www.hazq.com/main/a/20260629/18880.shtml",
+      "notes": "官方原公告位于“信息公开-三重一大事项-招投标公告”，本机GET 200，正文指定安天e采等发布。当前仅定位到详情，稳定栏目地址仍待定位；不得将单条详情视为完整列表。"
+    },
+    {
+      "broker_name": "华宝证券股份有限公司",
+      "hosts": [
+        "www.baohuabidding.cn"
+      ],
+      "source_url": "https://www.baohuabidding.cn/shbhgjzb/jyxx/018001/018001002/018001002004/20261111/77ab7c9b-7779-4c14-8647-2a6a9cfbc08a.html",
+      "official_evidence_url": "https://www.baohuabidding.cn/shbhgjzb/jyxx/018001/018001002/018001002004/20261111/77ab7c9b-7779-4c14-8647-2a6a9cfbc08a.html",
+      "notes": "官方代理平台原公告检索结果明确招标人为华宝证券、代理机构为上海宝华；独立打开遇Cache miss。仅核实原始单条公告，栏目/列表及持续访问仍待核验。"
+    },
+    {
+      "broker_name": "华福证券股份有限公司",
+      "hosts": [
+        "dzcg.hfzq.com.cn"
+      ],
+      "source_url": "https://dzcg.hfzq.com.cn/sp/ebdpage/freepass/1211858948682285058/page/1211858948682285058",
+      "official_evidence_url": "https://www.hfzq.com.cn/server/parameter_list?parameter_code=%5B%22hfzq_top_navbar%22%5D",
+      "notes": "2026-12-01从官网/script/base.js取得真实GET导航接口，返回关于华福→采购项目，type_id=4、parameter_value为本入口。入口实测GET 200、4674字节，为需JavaScript的公开应用空壳；未验证公告API、翻页或完整正文，不等于已接入或已覆盖全部项目。"
+    },
+    {
+      "broker_name": "华金证券股份有限公司",
+      "hosts": [
+        "www.zhaeec.com"
+      ],
+      "source_url": "https://www.zhaeec.com/page/s/prjs/sunsRentalPlatform/detailCgM?ggbh=CGGG202601344",
+      "official_evidence_url": "https://www.zhaeec.com/page/s/prjs/sunsRentalPlatform/detailCgM?ggbh=CGGG202601344",
+      "notes": "在产权交易中心原公告检索结果中核实采购人华金证券；独立打开超时。仅有单条原始公告，完整栏目路径及当前抓取可用性仍待核验。"
+    },
+    {
+      "broker_name": "华龙证券股份有限公司",
+      "hosts": [
+        "manage.gsei.com.cn"
+      ],
+      "source_url": "https://manage.gsei.com.cn/index.php/cms/item-view-id-663348-page-1",
+      "official_evidence_url": "https://manage.gsei.com.cn/index.php/cms/item-view-id-663348-page-1",
+      "notes": "原发布平台公告明确代理机构受华龙证券委托，并说明在甘肃经济信息网公示；当前仅核实详情页，固定栏目及公司检索入口仍待定位。"
+    },
+    {
+      "broker_name": "华西证券股份有限公司",
+      "hosts": [
+        "www.hx168.com.cn"
+      ],
+      "source_url": "https://www.hx168.com.cn/main/zxfw/cggg/index.shtml",
+      "official_evidence_url": "https://www.hx168.com.cn/main/a/20260714/97891.shtml",
+      "notes": "官方采购栏目路径由检索原站取得，另官方公告明确同时在官网及https://hxzq.tfygcgfw.com发布；详情独立打开Cache miss。采购栏目需核验动态列表/历史ljhx路径迁移，不能宣称已完成适配。"
+    },
+    {
+      "broker_name": "江海证券有限公司",
+      "hosts": [
+        "hrbggzy.harbin.gov.cn"
+      ],
+      "source_url": "https://hrbggzy.harbin.gov.cn/zbgg/20260821/f4e5f145-e4db-4b93-9bd7-da8b8b0d92c8.html",
+      "official_evidence_url": "https://hrbggzy.harbin.gov.cn/zbgg/20260821/f4e5f145-e4db-4b93-9bd7-da8b8b0d92c8.html",
+      "notes": "政府公共资源原公告已打开，明确江海证券进入哈尔滨产权交易所阳光采购平台发布；当前仅核实项目详情，稳定栏目/公司筛选入口仍待定位。"
+    },
+    {
+      "broker_name": "开源证券股份有限公司",
+      "hosts": [
+        "qyzb.shccmg.com"
+      ],
+      "source_url": "https://qyzb.shccmg.com/cms/default/webfile/1ywgg/index.html",
+      "official_evidence_url": "https://qyzb.shccmg.com/cms/default/webfile/zbgg/20261118/1307738594500149248.html",
+      "notes": "2026-12-01原代理平台GET 200（26160字节），正文明确采购人开源证券股份有限公司、采购代理陕西秦源招标有限责任公司、采购编号0866-26D3SXQY0798，故可证明该平台实际发布开源采购。平台首页GET 200、官网导航可核实招标、非招标、变更、中标公示、中标公告、其他公告6类。列表内容动态加载，详情带“注册并完善信息后登录免费查看完整公告”提示；未验证翻页或完整正文。该来源为新增候选入口，不是baseline已直抓；陕西招标网仅在现有搜索限定，不能算已直接接入秦源。"
+    },
+    {
+      "broker_name": "南京证券股份有限公司",
+      "hosts": [
+        "njzq.com.cn"
+      ],
+      "source_url": "https://njzq.com.cn/njzq/about/bidding.jsp",
+      "official_evidence_url": "https://www.njzq.com.cn/njzq/xwzx/xwzx_template.jsp?docId=9585174",
+      "notes": "官方招标栏目及原公告均已检索/打开；原公告指定官网、中招联合等平台。列表页当前提取主要是导航，需核验动态加载，不能将栏目存在等同适配完成。"
+    },
+    {
+      "broker_name": "中泰证券股份有限公司",
+      "hosts": [
+        "ztjzcg.zts.com.cn"
+      ],
+      "source_url": "https://ztjzcg.zts.com.cn/",
+      "official_evidence_url": "https://ztjzcg.zts.com.cn/cms/default/webfile/fzbxx-cggg/20260813/1272553807762423808.html",
+      "notes": "官网自有域门户已打开，有招标、非招标、变更及成交栏目；官方原公告明确该门户为发布渠道。首页列表动态加载，需要接口适配；该域尚非registry直接来源。"
+    },
+    {
+      "broker_name": "山西证券股份有限公司",
+      "hosts": [
+        "www.sxzq.com"
+      ],
+      "source_url": "https://www.sxzq.com/main/aboutus/infopublic/biddinginfo/index.shtml",
+      "official_evidence_url": "https://www.sxzq.com/main/a/20261008/74469.shtml",
+      "notes": "真实栏目地址从官方详情HTML的招标信息导航取得，已打开；原公告指定官网与山西招标采购平台。本站存在sxzq.com/i618.com等历史域名，应保留更名/迁移关系。"
+    },
+    {
+      "broker_name": "上海光大证券资产管理有限公司",
+      "hosts": [
+        "purms.ebscn.com"
+      ],
+      "source_url": "https://purms.ebscn.com/web/gdweb/shop/index.do",
+      "official_evidence_url": "https://purms.ebscn.com/web/gdweb/index/procurementShow.do?articleId=991b2f52bf564798b21ecf50aa172299",
+      "notes": "已打开集团平台原公告，明确采购人为上海光大证券资产管理有限公司；另检索到2026年QTrade/财汇采购原公告。指定集团渠道确有该子公司记录，不能将其视为已配置来源。"
+    },
+    {
+      "broker_name": "上海证券有限责任公司",
+      "hosts": [
+        "www.shzq.com"
+      ],
+      "source_url": "https://www.shzq.com/about/news.html?type=zbxx",
+      "official_evidence_url": "https://www.shzq.com/",
+      "notes": "本机GET官网200，从“招标信息”真实链接取得entry_url并已打开；栏目为动态空壳，需要数据适配。已检索到business.shzq.com上的采购结果原PDF；上海证券与上海证券交易所严格区分。"
+    },
+    {
+      "broker_name": "申万宏源西部证券有限公司",
+      "hosts": [
+        "365trade.com.cn"
+      ],
+      "source_url": "https://365trade.com.cn/zfwzb/832611.jhtml",
+      "official_evidence_url": "https://365trade.com.cn/zfwzb/832611.jhtml",
+      "notes": "官方代理原公告检索文本明确服务范围含西部证券子公司，作为该集团项目指定来源证据；仅核实单条集团项目，尚未核实西部证券独立采购频道，不能推断所有子公司项目均在此发布。"
+    },
+    {
+      "broker_name": "申万宏源证券有限公司",
+      "hosts": [
+        "www.e-bidding.org"
+      ],
+      "source_url": "https://www.e-bidding.org/biddingBulletin/2026-11-23/87861.html",
+      "official_evidence_url": "https://www.e-bidding.org/biddingBulletin/2026-11-23/87861.html",
+      "notes": "原始代理平台公告明确受申万宏源证券委托；另检索到国信e采2026-11-23工程监理供应商入围公告。当前entry_url仍是单条公告，稳定栏目/按公司筛选入口需进一步定位；不能据代理样本宣称全覆盖。 国信国际发布的该平台原文公开可读，明确招标人为申万宏源证券有限公司。"
+    },
+    {
+      "broker_name": "世纪证券有限责任公司",
+      "hosts": [
+        "www.csco.com.cn"
+      ],
+      "source_url": "https://www.csco.com.cn/PurchasingReport.shtml",
+      "official_evidence_url": "https://www.csco.com.cn/PurchasingReport.shtml",
+      "notes": "已检索并打开官方采购栏目，官网csco.cn也有采购公告导航；页面数据动态渲染，当前仅栏目确证，未证明采集适配完成。"
+    },
+    {
+      "broker_name": "太平洋证券股份有限公司",
+      "hosts": [
+        "www.tpyzq.com"
+      ],
+      "source_url": "https://www.tpyzq.com/main/index/importantann/index.shtml",
+      "official_evidence_url": "https://www.tpyzq.com/main/a/20260526/14939.shtml",
+      "notes": "已打开官网招标邀请函，并由页面“重要公告”面包屑实际点击取得栏目地址。栏目为综合公告且本次文本快照未展开列表，接入须处理动态加载；不是独立采购专栏。"
+    },
+    {
+      "broker_name": "万和证券股份有限公司",
+      "hosts": [
+        "www.whzq.com.cn"
+      ],
+      "source_url": "https://www.whzq.com.cn/main/views/index/zbcg/index.html",
+      "official_evidence_url": "https://www.whzq.com.cn/main/views/index/zbcg/index.html",
+      "notes": "搜索引擎直接收录官方“招标采购”列表及多条2026年项目；www.wanhesec.com同路径亦被收录。自然访问本轮遇TLS证书校验失败/网页工具超时，未绕过证书校验，尚须确认可用官方域及运行期访问。"
+    },
+    {
+      "broker_name": "万联证券股份有限公司",
+      "hosts": [
+        "www.wlzq.cn"
+      ],
+      "source_url": "https://www.wlzq.cn/main/zjwl/zbgs/index.shtml",
+      "official_evidence_url": "https://www.wlzq.cn/main/zjwl/zbgs/index.shtml",
+      "notes": "官方搜索结果直接展示招标公示列表，含年金受托人、债券业务即时通讯工具采购；普通访问返回HTTP 412，需适配公开页面访问，不能将已发现入口视为已成功采集。另有广州阳光采购平台受托项目。"
+    },
+    {
+      "broker_name": "西部证券股份有限公司",
+      "hosts": [
+        "stbid.stdzzb.com"
+      ],
+      "source_url": "https://stbid.stdzzb.com/exp/sigc/index.do",
+      "official_evidence_url": "https://stbid.stdzzb.com/ggInfo.do?pkid=2093&typ=2",
+      "notes": "已打开平台原始公告，明确采购人为西部证券、代理陕西省采购招标有限责任公司，实际含专家网络服务供应商；从同页“招标大厅”点击取得公开栏目。历史公告用于证明渠道，不表示项目当前仍开放。"
+    },
+    {
+      "broker_name": "信达证券股份有限公司",
+      "hosts": [
+        "mws.cinda.com.cn",
+        "www.cinda.com.cn"
+      ],
+      "source_url": "https://mws.cinda.com.cn/gateway/ebidding/#/login",
+      "official_evidence_url": "https://www.cinda.com.cn/home/wap/cn/xdjt/xdjtpd/cgxxgs/20260522/265112.shtml",
+      "notes": "集团官方原文明确代信达证券采购、与信达证券签约，指定信达集采系统和JSTCC平台；主入口为注册/登录交易系统，本轮只定位原始公告，集团公开公告列表入口待进一步定位，不代表所有信达证券项目只用这一渠道。"
+    },
+    {
+      "broker_name": "兴业证券股份有限公司",
+      "hosts": [
+        "www.xyzq.com.cn"
+      ],
+      "source_url": "https://www.xyzq.com.cn/xysec/aboutus/11197",
+      "official_evidence_url": "https://www.xyzq.com.cn/xysec/aboutus/11197",
+      "notes": "已打开官网采购栏目并匿名GET200；HTML实际链接指向 https://oagw.xyzq.cn:10800/cggl ，同时显示公开采购、单一来源采购事前公示、采购结果公示。动态/非标准端口平台需适配，不能仅把首页HTML为空计成功。"
+    },
+    {
+      "broker_name": "兴证证券资产管理有限公司",
+      "hosts": [
+        "www.xyzq.com.cn"
+      ],
+      "source_url": "https://www.xyzq.com.cn/xysec/aboutus/11197",
+      "official_evidence_url": "https://www.xyzq.com.cn/xysec/info/article/d3f960aba7b44df2a1c58051c15b5b54",
+      "notes": "官方集团网站原文明确采购单位“兴证证券资产管理有限公司”，面包屑为采购项目，证明资管采购在集团栏目发布；不是根据母子公司关系自行推定。"
+    },
+    {
+      "broker_name": "浙商证券股份有限公司",
+      "hosts": [
+        "cncico.zjgzzc.com"
+      ],
+      "source_url": "https://cncico.zjgzzc.com/cms/default/webfile/1ywgg1/index.html",
+      "official_evidence_url": "https://cncico.zjgzzc.com/cms/default/webfile/1ywgg2/20260701/1256940599899062272.html",
+      "notes": "已匿名自然GET平台原文HTTP200，明确需求单位及招标人浙商证券，公告指定该系统；导航实际给出招标/非招标栏目与供应商征集，可按采购人过滤，不能只抓硬件类项目。"
+    },
+    {
+      "broker_name": "中国中金财富证券有限公司",
+      "hosts": [
+        "www.chengezhao.com"
+      ],
+      "source_url": "https://www.chengezhao.com/cms/categories/%E4%B8%9A%E5%8A%A1%E5%85%AC%E5%91%8A/%E9%A1%B9%E7%9B%AE%E5%85%AC%E5%91%8A/",
+      "official_evidence_url": "https://www.chengezhao.com/cms/post/1/c/1c86044cd3f4e81aa93cf237f58f826b/",
+      "notes": "已打开招标代理公诚管理咨询原始公告，明确招标人中国中金财富证券、文件获取唯一渠道诚E招；从页面“项目公告”点击取得栏目。公告还指定金采网及中国招投标公共服务平台同步发布。"
+    },
+    {
+      "broker_name": "中天证券股份有限公司",
+      "hosts": [
+        "www.iztzq.com"
+      ],
+      "source_url": "https://www.iztzq.com/project/views/main/a/20260413/21675.shtml",
+      "official_evidence_url": "https://www.iztzq.com/project/views/main/a/20260413/21675.shtml",
+      "notes": "已打开官网原始采购公告，明确采购人中天证券。仅核实到具体公告；页面“信息公告”链接指向/project/views且本轮超时，准确列表入口尚待定位，不应把本条详情页当可持续监测列表。"
+    },
+    {
+      "broker_name": "中原证券股份有限公司",
+      "hosts": [
+        "www.ccnew.com"
+      ],
+      "source_url": "https://www.ccnew.com/main/informationpublicity/cgxmgg/index.shtml",
+      "official_evidence_url": "https://www.ccnew.com/main/a/20260519/3412195.shtml",
+      "notes": "已匿名GET官方采购详情HTTP200，HTML导航实际列“采购项目公告”并给出该目录。公开公告可能通过电子邮件报名取得文件，分类不能只覆盖公开招标。"
+    },
+    {
+      "broker_name": "申港证券股份有限公司",
+      "hosts": [
+        "www.shgsec.com"
+      ],
+      "source_url": "https://www.shgsec.com/main/newinfo/businotice/index.shtml",
+      "official_evidence_url": "https://www.shgsec.com/main/a/20260930/23534.shtml",
+      "notes": "已打开官网招标原文，明确采购业主申港证券；由“业务公告”导航实际点击取得栏目，属于综合业务公告而非独立采购分类，需对条目内容识别。"
+    },
+    {
+      "broker_name": "金圆统一证券有限公司",
+      "hosts": [
+        "www.jypscnet.com"
+      ],
+      "source_url": "https://www.jypscnet.com/static/pc/simple/article/2054121051637415936.html",
+      "official_evidence_url": "https://www.jypscnet.com/static/pc/simple/article/2054121051637415936.html",
+      "notes": "官方详情已核实，现有配置缺该域名直连。列表/API入口待适配。"
+    },
+    {
+      "broker_name": "甬兴证券有限公司",
+      "hosts": [
+        "www.yongxingsec.com"
+      ],
+      "source_url": "https://www.yongxingsec.com/main/a/20251016/4907.shtml",
+      "official_evidence_url": "https://www.yongxingsec.com/main/a/20251016/4907.shtml",
+      "notes": "官网公告明确所有公告发布于本公司网站。搜索可读正文，直接打开超时。栏目/API入口待适配。"
+    },
+    {
+      "broker_name": "华安证券资产管理有限公司",
+      "hosts": [
+        "www.hazq.com",
+        "www.xinecai.com",
+        "www.ahtba.org.cn"
+      ],
+      "source_url": "https://www.hazq.com/zg/disclosure/ztb/index.shtml",
+      "official_evidence_url": "https://www.hazq.com/zg/a/20250821/171.shtml",
+      "notes": "官网公告指定安天e采https://www.xinecai.com/、安徽省招标投标信息网http://www.ahtba.org.cn/及母子公司官网。官网搜索可读，直接访问发生重定向循环。"
     }
   ]
 }
