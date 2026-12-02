@@ -1019,7 +1019,7 @@
       "procurement_urls": [
         "https://purms.ebscn.com/web/gdweb/shop/index.do"
       ],
-      "coverage_status": "targeted_search",
+      "coverage_status": "configured_not_guaranteed",
       "source_evidence_ids": [
         "public-procurement-csrc-01c48df4ff9c"
       ],
