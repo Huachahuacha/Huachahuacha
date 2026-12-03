@@ -1503,7 +1503,14 @@
         "中信建投证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "dss.csc.com.cn",
+        "chinabidding.com.cn",
+        "cfcpn.com",
+        "cebpubservice.com",
+        "arrbid.com"
+      ]
     },
     {
       "id": "csrc-e525cbf945cb",

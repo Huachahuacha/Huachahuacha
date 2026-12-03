@@ -971,6 +971,21 @@
       "notes": "已匿名GET官方采购详情HTTP200，HTML导航实际列“采购项目公告”并给出该目录。公开公告可能通过电子邮件报名取得文件，分类不能只覆盖公开招标。"
     },
     {
+      "broker_name": "中信建投证券股份有限公司",
+      "hosts": [
+        "dss.csc.com.cn",
+        "chinabidding.com.cn",
+        "cfcpn.com",
+        "cebpubservice.com",
+        "arrbid.com"
+      ],
+      "source_url": "https://dss.csc.com.cn/eps_supplier/",
+      "official_evidence_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032602981_c.pdf#page=80",
+      "public_sample_url": "https://www.arrbid.com/biddetail/2026-1485FD3F6DD44A8A9AB813770A65CF40.html",
+      "checked_on": "2026-12-03",
+      "notes": "公司披露确认信易采为采购公告、公示及征集发布门户。2026-11-22外部专家智库咨询服务采购项目（CSC2026OTOCT222）的公开转载载有完整平台地址及同发的中国采购与招标网、中国金融集中采购网、中国招标投标公共服务平台。定向搜索覆盖这些域名和可检索到该样本的转载域名；转载仅作为发现线索。当前网页工具未能读取列表，本机域名解析失败，尚未核实匿名直抓。"
+    },
+    {
       "broker_name": "申港证券股份有限公司",
       "hosts": [
         "www.shgsec.com"
