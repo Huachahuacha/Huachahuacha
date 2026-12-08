@@ -1182,7 +1182,8 @@
       "checked_on": "2026-12-08",
       "title": "东方财富集团供应商平台",
       "source_url": "https://srm.eastmoney.com/official-site/tender",
-      "notes": "浏览器匿名可读集团供应商招募列表，抽查详情跳转供应商登录。尚未确认东方财富证券采购人及发布范围。"
+      "supplier_login_url": "https://srm.eastmoney.com/#/supplier/login?backurl=https://srm.eastmoney.com/%23/home/message",
+      "notes": "集团供应商招募列表可匿名查看，含办公楼及营业部项目。公开项目抽查跳转供应商登录，本次已核实用户提供的后台登录入口。尚未核实东方财富证券股份有限公司作为采购人的公告样本。"
     }
   ]
 }
