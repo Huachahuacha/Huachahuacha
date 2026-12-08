@@ -323,7 +323,11 @@
         "东吴证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "ezczb.com",
+        "yfbzb.com"
+      ]
     },
     {
       "id": "csrc-a2ea93af5637",
@@ -487,8 +491,13 @@
       "aliases": [
         "国联民生证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "https://www.wxcq.com.cn/wuxicq/"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "procurement_search_hosts": [
+        "wxcq.com.cn"
+      ]
     },
     {
       "id": "csrc-682f5cf3617b",
@@ -537,7 +546,11 @@
         "国信证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "ygcg.szexgrp.com",
+        "biaoxun160.com"
+      ]
     },
     {
       "id": "csrc-c3d00c1e5c5a",
@@ -762,8 +775,17 @@
       "aliases": [
         "华泰证券"
       ],
-      "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "procurement_urls": [
+        "http://www.jshczb.com/index.php/Home/Index/downList/c_id/20.html",
+        "http://www.jshczb.com/index.php/Home/Index/newsList/c_id/22.html"
+      ],
+      "coverage_status": "configured_not_guaranteed",
+      "procurement_search_hosts": [
+        "jshczb.com",
+        "365trade.com.cn",
+        "cebpubservice.com",
+        "ctbpsp.com"
+      ]
     },
     {
       "id": "csrc-fa37318f9f8f",
@@ -1351,7 +1373,11 @@
         "招商证券"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification"
+      "coverage_status": "targeted_search",
+      "procurement_search_hosts": [
+        "dzzb.ciesco.com.cn",
+        "bidcenter.com.cn"
+      ]
     },
     {
       "id": "csrc-0a2eedf1380a",
@@ -1411,9 +1437,16 @@
         "CICC"
       ],
       "procurement_urls": [],
-      "coverage_status": "pending_verification",
+      "coverage_status": "targeted_search",
       "alias_provenance_urls": [
         "https://www.cicc.com/upload/file/2025/10/31/10f03f11-42f9-474d-a862-6f6159df0820.pdf"
+      ],
+      "procurement_search_hosts": [
+        "cebpubservice.com",
+        "ctbpsp.com",
+        "cfcpn.com",
+        "ebid.sinochemitc.com",
+        "yfbzb.com"
       ]
     },
     {

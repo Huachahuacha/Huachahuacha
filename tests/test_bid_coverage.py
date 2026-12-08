@@ -16,6 +16,7 @@ from src.bid_alerts import (
     SHANGHAI_TIME,
     build_queries,
     collect_alert_items,
+    collect_source_page_items,
     dedupe_items,
     filter_items_by_relevance,
     fetch_page,
@@ -516,6 +517,48 @@ def test_dated_source_rows_do_not_inherit_a_neighboring_announcements_date() -> 
         ("新采购公告", "https://www.crsec.com.cn/content/details120_240.html", "2026-12-02"),
         ("旧采购结果公告", "https://cms.crsec.com.cn:8010/files/file/old.pdf", "2026-11-27"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("url", "page", "title", "published"),
+    [
+        (
+            "https://www.wxcq.com.cn/wuxicq/",
+            """
+            <a class="ygcg-card" href="/wuxicq/ygcg/021001/021001003/021001003001/20261204/01234567-89ab-cdef-0123-456789abcdef.html">
+              <span class="ygcg-card-title">国联民生证券及子公司内控有效性评价项目</span>
+              <span>发布时间：2026-12-04</span><span>截止时间：2026-12-18</span>
+            </a>
+            <a class="ygcg-card" href="/wuxicq/ygcg/021001/021001002/021001002001/20261205/01234567-89ab-cdef-0123-000000000000.html">
+              <span class="ygcg-card-title">民生证券服务器采购</span><span>发布时间：2026-12-05</span>
+            </a>
+            """,
+            "国联民生证券及子公司内控有效性评价项目",
+            "2026-12-04",
+        ),
+        (
+            "http://www.jshczb.com/index.php/Home/Index/newsList/c_id/22.html",
+            """
+            <li><a href="/index.php/Home/Index/showNews/a_id/17055/c_id/22.html">
+              <i class="fa fa-chevron-circle-right"></i>&nbsp;华泰证券股份有限公司图书类权益采购项目更正公告(3)<span>2026-12-01</span>
+            </a></li>
+            <li><a href="/index.php/Home/Index/showNews/a_id/17056/c_id/22.html">
+              华泰证券（上海）资产管理有限公司数据采购<span>2026-12-02</span>
+            </a></li>
+            """,
+            "华泰证券股份有限公司图书类权益采购项目更正公告(3)",
+            "2026-12-01",
+        ),
+    ],
+)
+def test_shared_source_keeps_only_the_configured_brokers_dated_notices(monkeypatch, tmp_path, url, page, title, published):
+    monkeypatch.setattr("src.bid_alerts.fetch_page", lambda *args, **kwargs: page)
+    audit = {"sources": [], "list_pages_deferred": []}
+    items = collect_source_page_items(settings_for(tmp_path, source_urls=(url,)), audit=audit)
+
+    assert [(item.title, item.notice_published) for item in items] == [(title, published)]
+    assert audit["sources"][0]["list_items"] == 2
+    assert audit["sources"][0]["dated_items"] == 1
 
 
 def test_changjiang_public_list_uses_the_visible_publication_date_and_next_page() -> None:

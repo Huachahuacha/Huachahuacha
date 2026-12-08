@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-08",
   "checked_timezone": "Asia/Shanghai",
   "registry_reference": "data/bid-alerts/brokers.json",
-  "verification_note": "来源官方性核实与单次访问观测，不等于全国覆盖、每天可用、历史完整或不漏报；configured_not_guaranteed仅表示已配置。",
+  "verification_note": "sources记录已核实的来源和访问观测，configured_not_guaranteed表示已配置。targeted_search_sources中的转载用于发现线索。candidate_sources记录尚待核实的集团门户或采购系统。",
   "scanner_user_agent": "Mozilla/5.0 (compatible; bid-alerts/0.1; +local-monitor)",
   "sources": [
     {
@@ -569,6 +569,65 @@
           "observation": "标题、公告链接、日期同处列表行。首页可读，历史翻页范围待验证。"
         }
       ]
+    },
+    {
+      "broker_names": [
+        "国联民生证券股份有限公司"
+      ],
+      "id": "guolian-minsheng-wuxi-public-procurement",
+      "title": "无锡市公共资源交易服务中心阳光采购",
+      "official_provenance_url": "https://www.wxcq.com.cn/wuxicq/ygcg/021001/021001003/021001003001/20261204/b0468135-d392-44a5-a3f4-fc7eb56aff78.html",
+      "urls": [
+        "https://www.wxcq.com.cn/wuxicq/"
+      ],
+      "access_checks": [
+        {
+          "url": "https://www.wxcq.com.cn/wuxicq/",
+          "method": "匿名 HTTP GET 与扫描器样本回放",
+          "http_status": 200,
+          "observation": "首页实时样本有41条含明确发布日期的卡片，3条标题属于国联民生证券。"
+        }
+      ],
+      "limitations": [
+        "首页仅显示各分类近期公告。分类列表动态加载。",
+        "集团入口按国联民生证券标题筛选。民生证券和资管、承销保荐主体未关联至本配置。"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "broker_names": [
+        "华泰证券股份有限公司"
+      ],
+      "id": "huatai-jiangsu-huacai-procurement",
+      "title": "江苏省华采电子招投标平台的华泰证券公告",
+      "official_provenance_url": "http://www.jshczb.com/index.php/Home/Index/showNews/a_id/17055/c_id/22.html",
+      "urls": [
+        "http://www.jshczb.com/index.php/Home/Index/downList/c_id/20.html",
+        "http://www.jshczb.com/index.php/Home/Index/newsList/c_id/22.html"
+      ],
+      "access_checks": [
+        {
+          "url": "http://www.jshczb.com/index.php/Home/Index/downList/c_id/20.html",
+          "method": "匿名 HTTP GET 与扫描器样本回放",
+          "http_status": 200,
+          "observation": "可读取逐条招标标题、行内日期及下一页链接。"
+        },
+        {
+          "url": "http://www.jshczb.com/index.php/Home/Index/newsList/c_id/22.html",
+          "method": "匿名 HTTP GET 与扫描器样本回放",
+          "http_status": 200,
+          "observation": "首页含2026-12-01和2026-11-24两条华泰证券图书类权益采购更正公告。"
+        }
+      ],
+      "limitations": [
+        "代理机构仅覆盖经其办理的项目。入口当前使用该站可公开读取的 HTTP 列表。",
+        "直抓招标与更正列表，其他发布媒介通过定向检索补充。"
+      ],
+      "source_type": "html_list",
+      "coverage_status": "configured_not_guaranteed",
+      "checked_on": "2026-12-08"
     }
   ],
   "alias_evidence": [
@@ -1022,6 +1081,108 @@
       "source_url": "https://www.hazq.com/zg/disclosure/ztb/index.shtml",
       "official_evidence_url": "https://www.hazq.com/zg/a/20250821/171.shtml",
       "notes": "官网公告指定安天e采https://www.xinecai.com/、安徽省招标投标信息网http://www.ahtba.org.cn/及母子公司官网。官网搜索可读，直接访问发生重定向循环。"
+    },
+    {
+      "broker_name": "东吴证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "hosts": [
+        "ezczb.com",
+        "yfbzb.com"
+      ],
+      "source_url": "http://www.ezczb.com/",
+      "public_sample_url": "https://www.yfbzb.com/inviteBid/detail/20261202_653403043.html",
+      "notes": "中诚智信代理的2026-12-02服务器采购公告转载明确东吴为采购人，并指定易智采报名及获取文件。定向检索同时查已收录该公告的转载域名。平台公开页面可打开，公告列表响应未成功读取。"
+    },
+    {
+      "broker_name": "国联民生证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "hosts": [
+        "wxcq.com.cn"
+      ],
+      "source_url": "https://www.wxcq.com.cn/wuxicq/",
+      "official_evidence_url": "https://www.wxcq.com.cn/wuxicq/ygcg/021001/021001003/021001003001/20261204/b0468135-d392-44a5-a3f4-fc7eb56aff78.html",
+      "notes": "无锡市公共资源交易服务中心官网2026-12-04内控有效性评价公告明确国联民生证券是采购人。保留官网定向检索，补充仅抓首页时的遗漏。"
+    },
+    {
+      "broker_name": "国信证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "hosts": [
+        "ygcg.szexgrp.com",
+        "biaoxun160.com"
+      ],
+      "source_url": "https://ygcg.szexgrp.com/jyxx",
+      "official_evidence_url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0056830-01&contentId=20750261&code=cggg",
+      "public_sample_url": "https://www.biaoxun160.com/shenzhen/history/2026-12/",
+      "notes": "已在深圳阳光采购平台匿名用浏览器展开2026-11-13信创网络可视化探针采购原文，国信证券为采购人。平台动态加载，尚未验证扫描器可直接读取；转载归档只补充发现线索。"
+    },
+    {
+      "broker_name": "华泰证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "hosts": [
+        "jshczb.com",
+        "365trade.com.cn",
+        "cebpubservice.com",
+        "ctbpsp.com"
+      ],
+      "source_url": "http://www.jshczb.com/index.php/Home/Index/downList/c_id/20.html",
+      "official_evidence_url": "https://www.365trade.com.cn/zhwzb/797076.jhtml",
+      "notes": "华采发布华泰图书类权益采购更正，中招联合刊载华泰移动业务受理设备采购并列出中国招标投标公共服务平台为发布媒介。华采公告页亦链接至ctbpsp.com。原华泰官网采购栏目已迁移，保留按公开渠道补搜。"
+    },
+    {
+      "broker_name": "招商证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "hosts": [
+        "dzzb.ciesco.com.cn",
+        "bidcenter.com.cn"
+      ],
+      "source_url": "https://dzzb.ciesco.com.cn/gg/cgggList",
+      "source_document_copy_url": "https://cdn-zlbx01.bailian-ai.com/fecd121fbbba25a4409b206d2333d8cc3c945bf0.pdf",
+      "public_sample_url": "https://m.yfbzb.com/inviteBid/detail/20260313_581257168.html",
+      "notes": "所附招标公告PDF明确招商证券股份有限公司为采购人，并指定招商局集团电子招标采购交易平台。集团平台实例详情返回403；采招网可检索实际招商证券项目，作为补充。"
+    },
+    {
+      "broker_name": "中国国际金融股份有限公司",
+      "checked_on": "2026-12-08",
+      "hosts": [
+        "cebpubservice.com",
+        "ctbpsp.com",
+        "cfcpn.com",
+        "ebid.sinochemitc.com",
+        "yfbzb.com"
+      ],
+      "source_url": "https://www.cebpubservice.com/",
+      "public_sample_url": "https://www.yfbzb.com/inviteBid/detail/20260918_632503389.html",
+      "notes": "中金公司IT开发测试运维服务资源池公告转载列明中国招标投标公共服务平台及中国金融集中采购网为指定媒介。2026-11-24中金GPU项目结果转载指向中化商务电子招投标平台。补充定向检索转载样本所在域名；未核实可持续读取上述渠道的中金原公告。"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "broker_name": "方正证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "title": "甄云科技采购商城",
+      "evidence_url": "https://www.going-link.com/case-en/817.html",
+      "notes": "甄云披露方正证券签约实施SRM商城。公司披露企业采购平台用于小额采购，未找到对外公告入口。"
+    },
+    {
+      "broker_name": "国金证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "title": "国金证券招采管理平台",
+      "evidence_url": "https://stockn.xueqiu.com/SH600109/20250424079310.pdf#page=19",
+      "notes": "公司报告披露供应商准则已嵌入招采管理平台，尚未核实公开URL和公告样本。"
+    },
+    {
+      "broker_name": "平安证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "title": "平安集团采购系统",
+      "source_url": "https://pms.pingan.com/#/",
+      "notes": "浏览器可以匿名读取集团征集公告。本轮按发布单位筛选平安证券无结果；证券主体是否持续在此发布待核实。"
+    },
+    {
+      "broker_name": "东方财富证券股份有限公司",
+      "checked_on": "2026-12-08",
+      "title": "东方财富集团供应商平台",
+      "source_url": "https://srm.eastmoney.com/official-site/tender",
+      "notes": "浏览器匿名可读集团供应商招募列表，抽查详情跳转供应商登录。尚未确认东方财富证券采购人及发布范围。"
     }
   ]
 }

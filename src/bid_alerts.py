@@ -431,6 +431,8 @@ DEFAULT_SOURCE_PROFILES = (
     SourceProfile("青岛国信招投标采购平台", "eps.qdgxjt.com", "hot", "source-page", ("国企", "源站")),
     SourceProfile("江苏省招标投标公共服务平台", "jszbtb.com", "daily", "mirror", ("证券",)),
     SourceProfile("陕西采购与招标网", "sntba.com", "daily", "mirror", ("证券",)),
+    SourceProfile("无锡市公共资源交易服务中心", "wxcq.com.cn", "daily", "source-page", ("证券",)),
+    SourceProfile("江苏省华采电子招投标平台", "jshczb.com", "daily", "source-page", ("证券",)),
 )
 
 
@@ -749,6 +751,8 @@ def parse_public_html_items(html_text: str, *, source_url: str) -> list[AlertIte
     source = urlsplit(source_url)
     if source.hostname == "www.tfzq.com" and source.path == "/qtxxgs.html":
         return parse_tianfeng_list(html_text, source_url)
+    if source.hostname == "www.wxcq.com.cn" and source.path == "/wuxicq/":
+        return parse_wuxi_purchase_list(html_text, source_url)
     verified_items = parse_verified_notice_list(html_text, source_url)
     if verified_items is not None:
         return verified_items
@@ -774,6 +778,10 @@ NOTICE_LIST_RULES = {
     "cpms.swsc.com.cn": ("/cms/", r"/cms/cms[a-z]+/[a-f0-9]{32}\.html"),
     "www.cctgsc.com.cn": ("/zbgs", r"/newsshow\?newid=\d+"),
     "www.ztfsec.com": ("/counseling", r"/detail\?id=\d+"),
+    "www.jshczb.com": (
+        "/index.php/Home/Index/",
+        r"/index\.php/Home/Index/(?:down/a_id/\d+/c_id/20|showNews/a_id/\d+/c_id/22)\.html",
+    ),
 }
 LIST_DATE_TEXT = re.compile(r"(20\d{2}[-/.]\d{1,2}[-/.]\d{1,2})(?:\s+\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?")
 LIST_DATE_ELEMENT = re.compile(r"<(?:span|div|td|time)\b[^>]*>\s*([^<>]+?)\s*</(?:span|div|td|time)>", re.I)
@@ -808,10 +816,41 @@ def parse_verified_notice_list(html_text: str, source_url: str) -> list[AlertIte
             title = title_attribute.strip() or re.sub(r"\s+", " ", anchor_text).strip()
             if source.hostname == "cg.cdb.com.cn":
                 title = re.sub(r"\s+20\d{2}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}$", "", title)
+            if source.hostname == "www.jshczb.com" and published and not title_attribute:
+                title = title.removesuffix(published).strip()
             if not title or (source.hostname == "www.cctgsc.com.cn" and not published):
                 continue
             records.append(AlertItem(title, link, "", published, source.netloc.lower(), "source-page", source_url, notice_published=published))
     return dedupe_items(records)
+
+
+def parse_wuxi_purchase_list(html_text: str, source_url: str) -> list[AlertItem]:
+    records = []
+    cards = re.finditer(r"""<a\b[^>]*\bclass=["']ygcg-card["'][^>]*>.*?</a>""", html_text, re.I | re.S)
+    for card in cards:
+        block = card.group()
+        title = _first_match(r"""<span\b[^>]*\bclass=["']ygcg-card-title["'][^>]*>(.*?)</span>""", block)
+        if not title:
+            continue
+        published_text = _first_match(r"<span\b[^>]*>\s*发布时间[：:]\s*([^<>]+)</span>", block)
+        published = parse_notice_date(published_text)
+        date_text = published.isoformat() if published is not None else ""
+        for href, _, _ in page_links(block):
+            link = urljoin(source_url, href)
+            parts = urlsplit(link)
+            if parts.netloc != urlsplit(source_url).netloc or not re.fullmatch(
+                r"/wuxicq/ygcg/\d{6}/\d{9}/\d{12}/\d{8}/[a-f0-9-]{36}\.html", parts.path
+            ):
+                continue
+            records.append(AlertItem(title, link, "", date_text, parts.netloc, "source-page", source_url, notice_published=date_text))
+    return dedupe_items(records)
+
+
+SOURCE_BROKER_TITLE_PATTERNS = {
+    "cg.cdb.com.cn": r"国开证券",
+    "www.wxcq.com.cn": r"^国联民生证券(?!承销保荐|资管|资产管理)",
+    "www.jshczb.com": r"^华泰证券(?!(?:[（(]上海[）)])?(?:资管|资产管理))",
+}
 
 
 def parse_tianfeng_list(html_text: str, source_url: str) -> list[AlertItem]:
@@ -1167,13 +1206,13 @@ def collect_source_page_items(
                     audit["sources"].append({"url": source_url, "status": "error", "error": str(exc), "items": 0})
                 break
             raw_count = len(parsed)
-            is_group_list = urlsplit(source_url).hostname == "cg.cdb.com.cn"
-            if is_group_list:
-                parsed = [item for item in parsed if "国开证券" in item.title]
+            broker_pattern = SOURCE_BROKER_TITLE_PATTERNS.get(urlsplit(source_url).hostname)
+            if broker_pattern:
+                parsed = [item for item in parsed if re.search(broker_pattern, item.title)]
             items.extend(parsed)
             if audit is not None:
                 notice_count = sum(has_target_terms(item) or any(term in item.title for term in PROCUREMENT_TERMS) for item in parsed)
-                page_is_readable = notice_count or structured is not None or (is_group_list and raw_count)
+                page_is_readable = notice_count or structured is not None or (broker_pattern and raw_count)
                 audit["sources"].append({
                     "url": source_url,
                     "status": "ok" if page_is_readable else "empty_or_dynamic",
